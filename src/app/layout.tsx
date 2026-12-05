@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Instrument_Serif, Manrope } from "next/font/google";
+import SiteHeader from "@/components/site-header";
+import SiteFooter from "@/components/site-footer";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -22,8 +24,11 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://abhishek-kumar-portfolio.local"),
-  title: "Abhishek Kumar — AI Video Editor & Motion Designer",
+  metadataBase: new URL("https://abhishek-portfolio-rouge-three.vercel.app"),
+  title: {
+    default: "Abhishek Kumar — AI Video Editor & Motion Designer",
+    template: "%s — Abhishek Kumar",
+  },
   description:
     "Portfolio of Abhishek Kumar, an AI Video Editor and Motion Designer crafting educational films, promotional content, and cinematic visual stories. B.Tech CSE, Galgotias University. Greater Noida, India.",
   openGraph: {
@@ -50,7 +55,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${spaceGrotesk.variable} ${instrumentSerif.variable} ${manrope.variable} h-full`}
     >
       <body className="min-h-full bg-[#F6F4EF] text-[#111111] antialiased">
-        {children}
+        <SiteHeader />
+        <main className="pt-[72px] sm:pt-20">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );
